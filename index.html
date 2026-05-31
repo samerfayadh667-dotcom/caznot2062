@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدير المهام الدراسية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(to bottom right, #f9fafb, #ffffff, #f3f4f6);
+            color: #1f2937;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body.dark {
+            background: linear-gradient(to bottom right, #111827, #1f2937, #111827);
+            color: #e5e7eb;
+        }
+
+        .min-h-screen {
+            min-height: 100vh;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-center {
+            justify-content: center;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .sticky {
+            position: sticky;
+        }
+
+        .top-0 {
+            top: 0;
+        }
+
+        .z-40 {
+            z-index: 40;
+        }
+
+        .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .border-b-4 {
+            border-bottom: 4px solid;
+        }
+
+        .border-blue-500 {
+            border-color: #3b82f6;
+        }
+
+        .bg-white {
+            background-color: #ffffff;
+        }
+
+        .dark .bg-white {
+            background-color: #1f2937;
+        }
+
+        .max-w-7xl {
+            max-width: 80rem;
+        }
+
+        .mx-auto {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .px-2 {
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+
+        .py-2 {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .py-3 {
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        .px-4 {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .py-4 {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 0.75rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mt-2 {
+            margin-top: 0.5rem;
+        }
+
+        .mt-6 {
+            margin-top: 1.5rem;
+        }
+
+        .gap-2 {
+            gap: 0.5rem;
+        }
+
+        .gap-1 {
+            gap: 0.25rem;
+        }
+
+        .gap-3 {
+            gap: 0.75rem;
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .grid-cols-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .grid-cols-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .text-xs {
+            font-size: 0.75rem;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .text-lg {
+            font-size: 1.125rem;
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+        }
+
+        .text-2xl {
+            font-size: 1.5rem;
+        }
+
+        .font-semibold {
+            font-weight: 600;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .text-gray-400 {
+            color: #9ca3af;
+        }
+
+        .text-gray-600 {
+            color: #4b5563;
+        }
+
+        .text-gray-800 {
+            color: #1f2937;
+        }
+
+        .dark .text-gray-800 {
+            color: #e5e7eb;
+        }
+
+        .text-white {
+            color: #ffffff;
+        }
+
+        .text-gray-300 {
+            color: #d1d5db;
+        }
+
+        .dark .text-gray-400 {
+            color: #9ca3af;
+        }
+
+        .dark .text-gray-600 {
+            color: #d1d5db;
+        }
+
+        .dark .text-gray-300 {
+            color: #d1d5db;
+        }
+
+        .bg-purple-500 {
+            background-color: #a855f7;
+        }
+
+        .bg-purple-600 {
+            background-color: #9333ea;
+        }
+
+        .bg-blue-500 {
+            background-color: #3b82f6;
+        }
+
+        .bg-blue-600 {
+            background-color: #2563eb;
+        }
+
+        .bg-red-500 {
+            background-color: #ef4444;
+        }
+
+        .bg-red-600 {
+            background-color: #dc2626;
+        }
+
+        .bg-green-500 {
+            background-color: #10b981;
+        }
+
+        .bg-green-600 {
+            background-color: #059669;
+        }
+
+        .bg-gray-100 {
+            background-color: #f3f4f6;
+        }
+
+        .bg-gray-200 {
+            background-color: #e5e7eb;
+        }
+
+        .bg-gray-300 {
+            background-color: #d1d5db;
+        }
+
+        .bg-gray-700 {
+            background-color: #374151;
+        }
+
+        .bg-yellow-50 {
+            background-color: #fffbeb;
+        }
+
+        .bg-yellow-900 {
+            background-color: #78350f;
+        }
+
+        .dark .bg-gray-700 {
+            background-color: #374151;
+        }
+
+        .dark .bg-yellow-900 {
+            background-color: #78350f;
+        }
+
+        .dark .bg-gray-100 {
+            background-color: #1f2937;
+        }
+
+        .rounded {
+            border-radius: 0.375rem;
+        }
+
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+
+        .rounded-full {
+            border-radius: 9999px;
+        }
+
+        .border {
+            border: 1px solid;
+        }
+
+        .border-2 {
+            border: 2px solid;
+        }
+
+        .border-gray-300 {
+            border-color: #d1d5db;
+        }
+
+        .border-green-400 {
+            border-color: #4ade80;
+        }
+
+        .border-red-400 {
+            border-color: #f87171;
+        }
+
+        .border-yellow-500 {
+            border-color: #eab308;
+        }
+
+        .border-l-4 {
+            border-left: 4px solid;
+        }
+
+        .border-l-2 {
+            border-left: 2px solid;
+        }
+
+        .border-white {
+            border-color: #ffffff;
+        }
+
+        .border-green-500 {
+            border-color: #10b981;
+        }
+
+        .border-red-500 {
+            border-color: #ef4444;
+        }
+
+        .dark .border-gray-600 {
+            border-color: #4b5563;
+        }
+
+        .dark .border-gray-300 {
+            border-color: #4b5563;
+        }
+
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+
+        .transition-colors {
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+
+        .duration-300 {
+            transition-duration: 0.3s;
+        }
+
+        .hover\:bg-purple-600:hover {
+            background-color: #9333ea;
+        }
+
+        .hover\:bg-blue-600:hover {
+            background-color: #2563eb;
+        }
+
+        .hover\:bg-red-600:hover {
+            background-color: #dc2626;
+        }
+
+        .hover\:bg-green-600:hover {
+            background-color: #059669;
+        }
+
+        .hover\:bg-gray-300:hover {
+            background-color: #d1d5db;
+        }
+
+        .hover\:bg-gray-600:hover {
+            background-color: #4b5563;
+        }
+
+        .hover\:shadow-md:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .cursor-pointer {
+            cursor: pointer;
+        }
+
+        .cursor-not-allowed {
+            cursor: not-allowed;
+        }
+
+        .opacity-50 {
+            opacity: 0.5;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .absolute {
+            position: absolute;
+        }
+
+        .fixed {
+            position: fixed;
+        }
+
+        .inset-0 {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .z-50 {
+            z-index: 50;
+        }
+
+        .bg-black {
+            background-color: #000000;
+        }
+
+        .bg-opacity-50 {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .bg-opacity-70 {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .p-4 {
+            padding: 1rem;
+        }
+
+        .p-6 {
+            padding: 1.5rem;
+        }
+
+        .p-8 {
+            padding: 2rem;
+        }
+
+        .p-2 {
+            padding: 0.5rem;
+        }
+
+        .p-1 {
+            padding: 0.25rem;
+        }
+
+        .p-3 {
+            padding: 0.75rem;
+        }
+
+        .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .flex-1 {
+            flex: 1 1 0%;
+        }
+
+        .flex-shrink-0 {
+            flex-shrink: 0;
+        }
+
+        .min-w-0 {
+            min-width: 0;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .w-12 {
+            width: 3rem;
+        }
+
+        .h-12 {
+            height: 3rem;
+        }
+
+        .h-6 {
+            height: 1.5rem;
+        }
+
+        .w-6 {
+            width: 1.5rem;
+        }
+
+        .max-w-md {
+            max-width: 28rem;
+        }
+
+        .max-w-2xl {
+            max-width: 42rem;
+        }
+
+        .max-h-\[90vh\] {
+            max-height: 90vh;
+        }
+
+        .overflow-y-auto {
+            overflow-y: auto;
+        }
+
+        .focus\:outline-none:focus {
+            outline: 2px solid transparent;
+            outline-offset: 2px;
+        }
+
+        .focus\:border-blue-500:focus {
+            border-color: #3b82f6;
+        }
+
+        .focus\:bg-gray-50:focus {
+            background-color: #f9fafb;
+        }
+
+        .focus\:bg-gray-500:focus {
+            background-color: #6b7280;
+        }
+
+        .dark .focus\:bg-gray-500:focus {
+            background-color: #4b5563;
+        }
+
+        .pr-10 {
+            padding-right: 2.5rem;
+        }
+
+        .right-3 {
+            right: 0.75rem;
+        }
+
+        .top-1\/2 {
+            top: 50%;
+        }
+
+        .-translate-y-1\/2 {
+            transform: translateY(-50%);
+        }
+
+        .border-b {
+            border-bottom: 1px solid;
+        }
+
+        .border-l {
+            border-left: 1px solid;
+        }
+
+        .bg-gradient-to-br {
+            background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+        }
+
+        .from-gray-50 {
+            --tw-gradient-stops: #f9fafb var(--tw-gradient-stops);
+        }
+
+        .via-white {
+            --tw-gradient-stops: #ffffff var(--tw-gradient-stops);
+        }
+
+        .to-gray-100 {
+            --tw-gradient-stops: #f3f4f6;
+        }
+
+        .from-gray-900 {
+            --tw-gradient-stops: #111827 var(--tw-gradient-stops);
+        }
+
+        .via-gray-800 {
+            --tw-gradient-stops: #1f2937 var(--tw-gradient-stops);
+        }
+
+        .to-gray-900 {
+            --tw-gradient-stops: #111827;
+        }
+
+        .from-blue-500 {
+            --tw-gradient-stops: #3b82f6 var(--tw-gradient-stops);
+        }
+
+        .to-blue-600 {
+            --tw-gradient-stops: #2563eb;
+        }
+
+        .bg-green-100 {
+            background-color: #dcfce7;
+        }
+
+        .bg-red-100 {
+            background-color: #fee2e2;
+        }
+
+        .text-green-600 {
+            color: #16a34a;
+        }
+
+        .text-red-600 {
+            color: #dc2626;
+        }
+
+        .text-yellow-200 {
+            color: #fef08a;
+        }
+
+        .text-yellow-800 {
+            color: #854d0e;
+        }
+
+        .text-blue-100 {
+            color: #dbeafe;
+        }
+
+        .text-blue-500 {
+            color: #3b82f6;
+        }
+
+        .text-blue-700 {
+            color: #1d4ed8;
+        }
+
+        .dark .text-green-600 {
+            color: #4ade80;
+        }
+
+        .dark .text-red-600 {
+            color: #f87171;
+        }
+
+        .dark .text-blue-100 {
+            color: #dbeafe;
+        }
+
+        .dark .text-yellow-200 {
+            color: #fef08a;
+        }
+
+        .dark .text-yellow-800 {
+            color: #fef3c7;
+        }
+
+        .dark .text-blue-500 {
+            color: #60a5fa;
+        }
+
+        .dark .text-blue-700 {
+            color: #93c5fd;
+        }
+
+        .dark .text-white {
+            color: #ffffff;
+        }
+
+        .dark .text-gray-200 {
+            color: #e5e7eb;
+        }
+
+        .dark .text-gray-400 {
+            color: #9ca3af;
+        }
+
+        .dark .text-gray-500 {
+            color: #6b7280;
+        }
+
+        .dark .text-gray-700 {
+            color: #d1d5db;
+        }
+
+        .dark .text-gray-800 {
+            color: #e5e7eb;
+        }
+
+        .dark .text-gray-900 {
+            color: #f9fafb;
+        }
+
+        .dark .bg-gray-800 {
+            background-color: #1f2937;
+        }
+
+        .dark .bg-gray-900 {
+            background-color: #111827;
+        }
+
+        .dark .bg-blue-900 {
+            background-color: #1e3a8a;
+        }
+
+        .dark .bg-blue-700 {
+            background-color: #1d4ed8;
+        }
+
+        .dark .bg-blue-600 {
+            background-color: #2563eb;
+        }
+
+        .dark .bg-red-100 {
+            background-color: #7f1d1d;
+        }
+
+        .dark .bg-green-100 {
+            background-color: #064e3b;
+        }
+
+        .dark .border-gray-400 {
+            border-color: #9ca3af;
+        }
+
+        .dark .border-gray-500 {
+            border-color: #6b7280;
+        }
+
+        .dark .border-gray-600 {
+            border-color: #4b5563;
+        }
+
+        .dark .border-yellow-500 {
+            border-color: #eab308;
+        }
+
+        .dark .border-green-400 {
+            border-color: #4ade80;
+        }
+
+        .dark .border-red-400 {
+            border-color: #f87171;
+        }
+
+        .dark .border-blue-700 {
+            border-color: #1d4ed8;
+        }
+
+        .dark .border-blue-500 {
+            border-color: #3b82f6;
+        }
+
+        .dark .bg-opacity-50 {
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .dark .bg-opacity-70 {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+
+        .dark .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark .shadow-sm {
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .dark .shadow-2xl {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .dark .hover\:bg-gray-600:hover {
+            background-color: #4b5563;
+        }
+
+        .dark .hover\:bg-gray-700:hover {
+            background-color: #374151;
+        }
+
+        .dark .hover\:bg-blue-700:hover {
+            background-color: #1d4ed8;
+        }
+
+        .dark .hover\:bg-red-600:hover {
+            background-color: #dc2626;
+        }
+
+        .dark .hover\:bg-green-600:hover {
+            background-color: #059669;
+        }
+
+        .dark .hover\:bg-purple-600:hover {
+            background-color: #9333ea;
+        }
+
+        .dark .hover\:shadow-md:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark .placeholder-gray-400::placeholder {
+            color: #9ca3af;
+        }
+
+        .dark .placeholder-gray-500::placeholder {
+            color: #6b7280;
+        }
+
+        .dark .placeholder-gray-600::placeholder {
+            color: #4b5563;
+        }
+
+        .dark .placeholder-yellow-400::placeholder {
+            color: #facc15;
+        }
+
+        .dark .placeholder-yellow-500::placeholder {
+            color: #eab308;
+        }
+
+        .dark .placeholder-yellow-600::placeholder {
+            color: #ca8a04;
+        }
+
+        .dark .placeholder-red-400::placeholder {
+            color: #f87171;
+        }
+
+        .dark .placeholder-red-500::placeholder {
+            color: #ef4444;
+        }
+
+        .dark .placeholder-red-600::placeholder {
+            color: #dc2626;
+        }
+
+        .dark .placeholder-green-400::placeholder {
+            color: #4ade80;
+        }
+
+        .dark .placeholder-green-500::placeholder {
+            color: #22c55e;
+        }
+
+        .dark .placeholder-green-600::placeholder {
+            color: #16a34a;
+        }
+
+        .dark .placeholder-blue-400::placeholder {
+            color: #60a5fa;
+        }
+
+        .dark .placeholder-blue-500::placeholder {
+            color: #3b82f6;
+        }
+
+        .dark .placeholder-blue-600::placeholder {
+            color: #2563eb;
+        }
+
+        .dark .placeholder-purple-400::placeholder {
+            color: #d8b4fe;
+        }
+
+        .dark .placeholder-purple-500::placeholder {
+            color: #a855f7;
+        }
+
+        .dark .placeholder-purple-600::placeholder {
+            color: #9333ea;
+        }
+
+        .dark .placeholder-gray-700::placeholder {
+            color: #374151;
+        }
+
+        .dark .placeholder-gray-800::placeholder {
+            color: #1f2937;
+        }
+
+        .dark .placeholder-gray-900::placeholder {
+            color: #111827;
+        }
+
+        .dark .placeholder-yellow-700::placeholder {
+            color: #b45309;
+        }
+
+        .dark .placeholder-yellow-800::placeholder {
+            color: #92400e;
+        }
+
+        .dark .placeholder-yellow-900::placeholder {
+            color: #78350f;
+        }
+
+        .dark .placeholder-red-700::placeholder {
+            color: #b91c1c;
+        }
+
+        .dark .placeholder-red-800::placeholder {
+            color: #991b1b;
+        }
+
+        .dark .placeholder-red-900::placeholder {
+            color: #7f1d1d;
+        }
+
+        .dark .placeholder-green-700::placeholder {
+            color: #15803d;
+        }
+
+        .dark .placeholder-green-800::placeholder {
+            color: #166534;
+        }
+
+        .dark .placeholder-green-900::placeholder {
+            color: #14532d;
+        }
+
+        .dark .placeholder-blue-700::placeholder {
+            color: #1d4ed8;
+        }
+
+        .dark .placeholder-blue-800::placeholder {
+            color: #1e40af;
+        }
+
+        .dark .placeholder-blue-900::placeholder {
+            color: #1e3a8a;
+        }
+
+        .dark .placeholder-purple-700::placeholder {
+            color: #7e22ce;
+        }
+
+        .dark .placeholder-purple-800::placeholder {
+            color: #6b21a8;
+        }
+
+        .dark .placeholder-purple-900::placeholder {
+            color: #581c87;
+        }
+
+        .dark .placeholder-gray-400::placeholder {
+            color: #9ca3af;
+        }
+
+        .dark .placeholder-gray-500::placeholder {
+            color: #6b7280;
+        }
+
+        .dark .placeholder-gray-600::placeholder {
+            color: #4b5563;
+        }
+
+        .dark .placeholder-gray-700::placeholder {
+            color: #374151;
+        }
+
+        .dark .placeholder-gray-800::placeholder {
+            color: #1f2937;
+        }
+
+        .dark .placeholder-gray-900::placeholder {
+            color: #111827;
+        }
+
+        .dark .placeholder-yellow-400::placeholder {
+            color: #facc15;
+        }
+
+        .dark .placeholder-yellow-500::placeholder {
+            color: #eab308;
+        }
+
+        .dark .placeholder-yellow-600::placeholder {
+            color: #ca8a04;
+        }
+
+        .dark .placeholder-yellow-700::placeholder {
+            color: #b45309;
+        }
+
+        .dark .placeholder-yellow-800::placeholder {
+            color: #92400e;
+        }
+
+        .dark .placeholder-yellow-900::placeholder {
+            color: #78350f;
+        }
+
+        .dark .placeholder-red-400::placeholder {
+            color: #f87171;
+        }
+
+        .dark .placeholder-red-500::placeholder {
+            color: #ef4444;
+        }
+
+        .dark .placeholder-red-600::placeholder {
+            color: #dc2626;
+        }
+
+        .dark .placeholder-red-700::placeholder {
+            color: #b91c1c;
+        }
+
+        .dark .placeholder-red-800::placeholder {
+            color: #991b1b;
+        }
+
+        .dark .placeholder-red-900::placeholder {
+            color: #7f1d1d;
+        }
+
+        .dark .placeholder-green-400::placeholder {
+            color: #4ade80;
+        }
+
+        .dark .placeholder-green-500::placeholder {
+            color: #22c55e;
+        }
+
+        .dark .placeholder-green-600::placeholder {
+            color: #16a34a;
+        }
+
+        .dark .placeholder-green-700::placeholder {
+            color: #15803d;
+        }
+
+        .dark .placeholder-green-800::placeholder {
+            color: #166534;
+        }
+
+        .dark .placeholder-green-900::placeholder {
+            color: #14532d;
+        }
+
+        .dark .placeholder-blue-400::placeholder {
+            color: #60a5fa;
+        }
+
+        .dark .placeholder-blue-500::placeholder {
+            color: #3b82f6;
+        }
+
+        .dark .placeholder-blue-600::placeholder {
+            color: #2563eb;
+        }
+
+        .dark .placeholder-blue-700::placeholder {
+            color: #1d4ed8;
+        }
+
+        .dark .placeholder-blue-800::placeholder {
+            color: #1e40af;
+        }
+
+        .dark .placeholder-blue-900::placeholder {
+            color: #1e3a8a;
+        }
+
+        .dark .placeholder-purple-400::placeholder {
+            color: #d8b4fe;
+        }
+
+        .dark .placeholder-purple-500::placeholder {
+            color: #a855f7;
+        }
+
+        .dark .placeholder-purple-600::placeholder {
+            color: #9333ea;
+        }
+
+        .dark .placeholder-purple-700::placeholder {
+            color: #7e22ce;
+        }
+
+        .dark .placeholder-purple-800::placeholder {
+            color: #6b21a8;
+        }
+
+        .dark .placeholder-purple-900::placeholder {
+            color: #581c87;
+        }
+
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .w-32 {
+            width: 8rem;
+        }
+
+        .h-32 {
+            height: 8rem;
+        }
+
+        .space-y-4 > * + * {
+            margin-top: 1rem;
+        }
+
+        .space-y-6 > * + * {
+            margin-top: 1.5rem;
+        }
+
+        .space-y-2 > * + * {
+            margin-top: 0.5rem;
+        }
+
+        .space-y-3 > * + * {
+            margin-top: 0.75rem;
+        }
+
+        .space-y-1 > * + * {
+            margin-top: 0.25rem;
+        }
+
+        @media (max-width: 640px) {
+            .sm\:px-4 {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .sm\:py-3 {
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+
+            .sm\:text-sm {
+                font-size: 0.875rem;
+            }
+
+            .sm\:text-2xl {
+                font-size: 1.5rem;
+            }
+
+            .sm\:text-lg {
+                font-size: 1.125rem;
+            }
+
+            .sm\:text-base {
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 641px) {
+            .sm\:px-4 {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            .sm\:py-3 {
+                padding-top: 0.75rem;
+                padding-bottom: 0.75rem;
+            }
+
+            .sm\:text-sm {
+                font-size: 0.875rem;
+            }
+
+            .sm\:text-2xl {
+                font-size: 1.5rem;
+            }
+
+            .sm\:text-lg {
+                font-size: 1.125rem;
+            }
+
+            .sm\:text-base {
+                font-size: 1rem;
+            }
+        }
+
+        .title-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dark .title-gradient {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="date"],
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        input:disabled,
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .task-cell {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            height: 3rem;
+        }
+
+        .task-cell:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-cell.empty {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+        }
+
+        .task-cell.active {
+            background-color: #dcfce7;
+            border: 1px solid #4ade80;
+        }
+
+        .task-cell.completed {
+            background-color: #fee2e2;
+            border: 1px solid #f87171;
+        }
+
+        .dark .task-cell.empty {
+            background-color: #1f2937;
+            border: 1px solid #4b5563;
+        }
+
+        .dark .task-cell.active {
+            background-color: #064e3b;
+            border: 1px solid #4ade80;
+        }
+
+        .dark .task-cell.completed {
+            background-color: #7f1d1d;
+            border: 1px solid #f87171;
+        }
+
+        .task-id {
+            font-size: 1.125rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            width: 1.5rem;
+            text-align: center;
+        }
+
+        .task-id.empty {
+            color: #9ca3af;
+        }
+
+        .task-id.active {
+            color: #16a34a;
+        }
+
+        .task-id.completed {
+            color: #dc2626;
+        }
+
+        .dark .task-id.empty {
+            color: #9ca3af;
+        }
+
+        .dark .task-id.active {
+            color: #4ade80;
+        }
+
+        .dark .task-id.completed {
+            color: #f87171;
+        }
+
+        .task-name {
+            flex: 1;
+            min-width: 0;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1f2937;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .dark .task-name {
+            color: #e5e7eb;
+        }
+
+        .task-date {
+            font-size: 1.125rem;
+            padding: 0.375rem 0.75rem;
+            background-color: #374151;
+            color: #f3f4f6;
+            border-radius: 0.375rem;
+            font-family: 'Courier New', monospace;
+            white-space: nowrap;
+            flex-shrink: 0;
+            margin-left: 0.5rem;
+        }
+
+        .dark .task-date {
+            background-color: #374151;
+            color: #f3f4f6;
+        }
+
+        .task-controls {
+            display: flex;
+            gap: 0.25rem;
+            flex-shrink: 0;
+            margin-left: 0.5rem;
+        }
+
+        .task-control-btn {
+            padding: 0.25rem;
+            font-size: 0.75rem;
+            background-color: #3b82f6;
+            color: #ffffff;
+            border-radius: 0.375rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .task-control-btn:hover {
+            background-color: #2563eb;
+        }
+
+        .task-control-btn.status {
+            background-color: #a855f7;
+        }
+
+        .task-control-btn.status:hover {
+            background-color: #9333ea;
+        }
+
+        .dark .task-control-btn {
+            background-color: #3b82f6;
+        }
+
+        .dark .task-control-btn:hover {
+            background-color: #2563eb;
+        }
+
+        .dark .task-control-btn.status {
+            background-color: #a855f7;
+        }
+
+        .dark .task-control-btn.status:hover {
+            background-color: #9333ea;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // ============ STATE MANAGEMENT ============
+        const STORAGE_KEY = 'study_tasks_app_data';
+        const PASSWORD_KEY = 'app_password';
+        const DARK_MODE_KEY = 'app_dark_mode';
+        const AUTH_KEY = 'app_authenticated';
+        const DEFAULT_PASSWORD = '1234';
+        const TOTAL_TASKS = 28;
+
+        let state = {
+            tasks: [],
+            isDarkMode: localStorage.getItem(DARK_MODE_KEY) === 'true',
+            isAuthenticated: sessionStorage.getItem(AUTH_KEY) === 'true',
+            isEditMode: false,
+            selectedTask: null,
+            isModalOpen: false,
+            isSettingsOpen: false,
+            isPasswordModalOpen: !localStorage.getItem(PASSWORD_KEY) || !sessionStorage.getItem(AUTH_KEY),
+            searchQuery: '',
+            isSearchModalOpen: false,
+            isLoading: true,
+        };
+
+        // ============ INITIALIZATION ============
+        function initializeTasks() {
+            const tasks = [];
+            for (let i = 1; i <= TOTAL_TASKS; i++) {
+                tasks.push({
+                    id: i,
+                    name: `مهمة ${String(i).padStart(2, '0')}`,
+                    status: 'empty',
+                    subTasks: Array.from({ length: 5 }, (_, j) => ({
+                        id: `${i}-${j + 1}`,
+                        name: '',
+                        notes: '',
+                        status: 'empty',
+                    })),
+                    dates: [],
+                });
+            }
+            return tasks;
+        }
+
+        function loadTasks() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    return JSON.parse(saved);
+                } catch (e) {
+                    console.error('Failed to load tasks:', e);
+                    return initializeTasks();
+                }
+            }
+            return initializeTasks();
+        }
+
+        function saveTasks() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state.tasks));
+        }
+
+        // ============ TASK OPERATIONS ============
+        function updateTaskStatus(taskId, status) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = status;
+                saveTasks();
+                render();
+            }
+        }
+
+        function updateTaskName(taskId, name) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.name = name;
+                saveTasks();
+                render();
+            }
+        }
+
+        function updateSubTask(taskId, subTaskId, updates) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (task) {
+                const subTask = task.subTasks.find(st => st.id === subTaskId);
+                if (subTask) {
+                    Object.assign(subTask, updates);
+                    saveTasks();
+                    render();
+                }
+            }
+        }
+
+        function addDateToTask(taskId, date) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (task) {
+                if (task.dates.length >= 4) {
+                    task.dates.shift();
+                }
+                task.dates.push(date);
+                saveTasks();
+                render();
+            }
+        }
+
+        function clearDates(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.dates = [];
+                saveTasks();
+                render();
+            }
+        }
+
+        function resetAllTasks() {
+            if (confirm('هل تريد حذف جميع البيانات؟')) {
+                state.tasks = initializeTasks();
+                saveTasks();
+                render();
+            }
+        }
+
+        function exportData() {
+            try {
+                const data = {
+                    tasks: state.tasks,
+                    exportDate: new Date().toISOString(),
+                };
+                const json = JSON.stringify(data, null, 2);
+                const blob = new Blob([json], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `study-tasks-backup-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                alert('تم تصدير البيانات بنجاح!');
+            } catch (error) {
+                alert('حدث خطأ في التصدير: ' + error.message);
+            }
+        }
+
+        function importData() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (event) => {
+                        try {
+                            const data = JSON.parse(event.target.result);
+                            if (Array.isArray(data.tasks)) {
+                                state.tasks = data.tasks;
+                                saveTasks();
+                                render();
+                                alert('تم استيراد البيانات بنجاح!');
+                            }
+                        } catch (err) {
+                            alert('خطأ في الملف!');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        // ============ PASSWORD MANAGEMENT ============
+        function handleSetupPassword(password, confirmPassword) {
+            if (!password || !confirmPassword) {
+                alert('الرجاء ملء جميع الحقول');
+                return;
+            }
+            if (password.length < 4) {
+                alert('كلمة المرور يجب أن تكون 4 أحرف على الأقل');
+                return;
+            }
+            if (password !== confirmPassword) {
+                alert('كلمات المرور غير متطابقة');
+                return;
+            }
+            localStorage.setItem(PASSWORD_KEY, password);
+            state.isPasswordModalOpen = false;
+            render();
+        }
+
+        function handleUnlock(password) {
+            const savedPassword = localStorage.getItem(PASSWORD_KEY) || DEFAULT_PASSWORD;
+            if (password === savedPassword) {
+                state.isAuthenticated = true;
+                sessionStorage.setItem(AUTH_KEY, 'true');
+                state.isPasswordModalOpen = false;
+                render();
+            } else {
+                alert('كلمة المرور غير صحيحة');
+            }
+        }
+
+        function resetPassword() {
+            if (confirm('هل تريد إعادة تعيين كلمة المرور؟')) {
+                localStorage.removeItem(PASSWORD_KEY);
+                state.isPasswordModalOpen = true;
+                render();
+            }
+        }
+
+        // ============ RENDERING ============
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (state.isLoading) {
+                app.innerHTML = `
+                    <div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 dark">
+                        <div class="text-center">
+                            <div style="width: 3rem; height: 3rem; border: 4px solid #3b82f6; border-top-color: transparent; border-radius: 9999px; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                            <p class="text-gray-600 font-semibold">جاري تحميل التطبيق...</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            if (!state.isAuthenticated) {
+                renderPasswordModal(app);
+                return;
+            }
+
+            renderMainApp(app);
+        }
+
+        function renderPasswordModal(app) {
+            const isSetupMode = !localStorage.getItem(PASSWORD_KEY);
+            
+            app.innerHTML = `
+                <div class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+                    <div class="${state.isDarkMode ? 'bg-gray-800' : 'bg-white'} rounded-lg shadow-2xl max-w-md w-full p-8">
+                        <div class="text-center mb-6">
+                            <div class="flex justify-center mb-4">
+                                <div class="${state.isDarkMode ? 'bg-blue-900' : 'bg-blue-100'} p-4 rounded-full">
+                                    <svg class="w-8 h-8 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <h2 class="text-2xl font-bold">${isSetupMode ? 'إنشاء كلمة مرور' : 'فتح التطبيق'}</h2>
+                            <p class="${state.isDarkMode ? 'text-gray-400' : 'text-gray-600'} text-sm mt-2">
+                                ${isSetupMode ? 'أنشئ كلمة مرور لحماية تطبيقك' : 'أدخل كلمة المرور للدخول'}
+                            </p>
+                        </div>
+
+                        ${isSetupMode ? `
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="${state.isDarkMode ? 'text-gray-300' : 'text-gray-700'} block text-sm font-semibold mb-2">
+                                        كلمة المرور الجديدة
+                                    </label>
+                                    <input type="password" id="setupPassword" placeholder="أدخل كلمة مرور (4 أحرف على الأقل)" 
+                                        class="${state.isDarkMode ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800'} w-full px-4 py-2 border-2 rounded-lg focus:outline-none focus:border-blue-500">
+                                </div>
+                                <div>
+                                    <label class="${state.isDarkMode ? 'text-gray-300' : 'text-gray-700'} block text-sm font-semibold mb-2">
+                                        تأكيد كلمة المرور
+                                    </label>
+                                    <input type="password" id="confirmPassword" placeholder="أعد إدخال كلمة المرور" 
+                                        class="${state.isDarkMode ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800'} w-full px-4 py-2 border-2 rounded-lg focus:outline-none focus:border-blue-500">
+                                </div>
+                                <button onclick="handleSetupPasswordClick()" class="w-full py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all font-semibold">
+                                    إنشاء كلمة المرور
+                                </button>
+                            </div>
+                        ` : `
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="${state.isDarkMode ? 'text-gray-300' : 'text-gray-700'} block text-sm font-semibold mb-2">
+                                        كلمة المرور
+                                    </label>
+                                    <input type="password" id="unlockPassword" placeholder="أدخل كلمة المرور" 
+                                        class="${state.isDarkMode ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-400' : 'bg-white border-gray-300 text-gray-800'} w-full px-4 py-2 border-2 rounded-lg focus:outline-none focus:border-blue-500"
+                                        onkeypress="if(event.key==='Enter') handleUnlockClick()">
+                                </div>
+                                <button onclick="handleUnlockClick()" class="w-full py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all font-semibold">
+                                    فتح التطبيق
+                                </button>
+                                <button onclick="resetPassword()" class="${state.isDarkMode ? 'bg-gray-700 text-gray-300 hover:bg-gray-600' : 'bg-gray-200 text-gray-700 hover:bg-gray-300'} w-full py-2 rounded-lg transition-all font-semibold">
+                                    إعادة تعيين كلمة المرور
+                                </button>
+                            </div>
+                        `}
+
+                        <p class="${state.isDarkMode ? 'text-gray-500' : 'text-gray-500'} text-xs text-center mt-6">
+                            🔒 كلمة المرور تُحفظ محلياً على جهازك فقط
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                const input = isSetupMode ? document.getElementById('setupPassword') : document.getElementById('unlockPassword');
+                if (input) input.focus();
+            }, 100);
+        }
+
+        function renderMainApp(app) {
+            const emptyCount = state.tasks.filter(t => t.status === 'empty').length;
+            const activeCount = state.tasks.filter(t => t.status === 'active').length;
+            const completedCount = state.tasks.filter(t => t.status === 'completed').length;
+
+            app.innerHTML = `
+                <div class="${state.isDarkMode ? 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900' : 'bg-gradient-to-br from-gray-50 via-white to-gray-100'} min-h-screen transition-colors duration-300">
+                    <!-- Header -->
+                    <header class="${state.isDarkMode ? 'bg-gray-800' : 'bg-white'} sticky top-0 z-40 shadow-md border-b-4 border-blue-500 transition-colors">
+                        <div class="max-w-7xl mx-auto px-2 py-2 sm:px-4 sm:py-3">
+                            <h1 class="${state.isDarkMode ? 'text-white' : 'text-gray-800'} text-xl sm:text-2xl font-bold mb-2">
+                                📚 مدير المهام الدراسية
+                            </h1>
+                            <div class="flex gap-2 mb-2">
+                                <button onclick="toggleSettings()" class="flex-1 px-2 py-2 bg-purple-500 text-white rounded-lg font-semibold hover:bg-purple-600 transition-all flex items-center justify-center gap-1 text-xs sm:text-sm">
+                                    ⚙️ إعدادات
+                                </button>
+                                <button onclick="toggleEditMode()" class="${state.isEditMode ? 'bg-red-500 hover:bg-red-600' : 'bg-blue-500 hover:bg-blue-600'} flex-1 px-2 py-2 text-white rounded-lg font-semibold transition-all flex items-center justify-center gap-1 text-xs sm:text-sm">
+                                    ${state.isEditMode ? '🔒 قفل' : '✏️ تحرير'}
+                                </button>
+                            </div>
+                            <p class="${state.isDarkMode ? 'text-gray-400' : 'text-gray-600'} text-xs">
+                                ${completedCount} من ${state.tasks.length} مهام منجزة
+                            </p>
+                            ${state.isEditMode ? `
+                                <div class="${state.isDarkMode ? 'bg-yellow-900 border-yellow-500 text-yellow-200' : 'bg-yellow-50 border-yellow-500 text-yellow-800'} mt-2 p-2 border-l-4 rounded text-xs sm:text-sm">
+                                    ✏️ <span class="font-semibold">وضع التحرير مفعل</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </header>
+
+                    <!-- Main Content -->
+                    <main class="max-w-7xl mx-auto px-2 py-2">
+                        <!-- Search Box -->
+                        <div class="${state.isDarkMode ? 'bg-gray-700' : 'bg-white'} mb-3 p-2 rounded-lg shadow-sm transition-colors">
+                            <div class="flex items-center gap-2">
+                                <input type="text" id="searchInput" placeholder="ابحث في المهام الفرعية..." 
+                                    value="${state.searchQuery}"
+                                    onkeyup="updateSearchQuery(this.value)"
+                                    class="${state.isDarkMode ? 'bg-gray-600 text-white placeholder-gray-400 focus:bg-gray-500' : 'bg-gray-100 text-gray-800 placeholder-gray-500 focus:bg-gray-50'} flex-1 px-2 py-2 rounded border-none focus:outline-none text-sm transition-colors">
+                                <button onclick="performSearch()" ${!state.searchQuery.trim() ? 'disabled' : ''} class="${state.searchQuery.trim() ? (state.isDarkMode ? 'bg-blue-600 hover:bg-blue-700' : 'bg-blue-500 hover:bg-blue-600') : (state.isDarkMode ? 'bg-gray-600 text-gray-400 cursor-not-allowed' : 'bg-gray-300 text-gray-500 cursor-not-allowed')} px-3 py-2 rounded font-semibold transition-colors text-sm text-white">
+                                    بحث
+                                </button>
+                                ${state.searchQuery ? `<button onclick="clearSearch()" class="${state.isDarkMode ? 'hover:bg-gray-600' : 'hover:bg-gray-300'} p-1 rounded transition-colors">✕</button>` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Tasks Grid -->
+                        <div class="grid grid-cols-2 gap-1">
+                            ${state.tasks.map(task => `
+                                <div class="task-cell ${task.status}" onclick="selectTask(${task.id})">
+                                    <div class="flex items-center flex-1 min-w-0 gap-2">
+                                        <div class="task-id ${task.status}">${task.id}</div>
+                                        <div class="task-name">${task.name || 'بدون اسم'}</div>
+                                    </div>
+                                    <div class="task-controls">
+                                        ${task.dates.length > 0 && !state.isEditMode ? `
+                                            <span class="task-date">${task.dates[task.dates.length - 1]}</span>
+                                        ` : ''}
+                                        ${state.isEditMode ? `
+                                            <button class="task-control-btn" onclick="event.stopPropagation(); editTaskName(${task.id})">✏️</button>
+                                            <button class="task-control-btn status" onclick="event.stopPropagation(); cycleStatus(${task.id})">⚡</button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Statistics -->
+                        <div class="mt-2 grid grid-cols-3 gap-1 text-xs">
+                            <div class="${state.isDarkMode ? 'bg-gray-700' : 'bg-white'} p-1 rounded shadow-sm border-l-2 border-white transition-colors">
+                                <p class="${state.isDarkMode ? 'text-gray-200' : 'text-gray-800'} text-lg font-bold">${emptyCount} فارغة</p>
+                            </div>
+                            <div class="${state.isDarkMode ? 'bg-gray-700' : 'bg-white'} p-1 rounded shadow-sm border-l-2 border-green-500 transition-colors">
+                                <p class="text-green-600 text-lg font-bold">${activeCount} نشطة</p>
+                            </div>
+                            <div class="${state.isDarkMode ? 'bg-gray-700' : 'bg-white'} p-1 rounded shadow-sm border-l-2 border-red-500 transition-colors">
+                                <p class="text-red-600 text-lg font-bold">${completedCount} منجزة</p>
+                            </div>
+                        </div>
+                    </main>
+
+                    <!-- Settings Modal -->
+                    ${state.isSettingsOpen ? renderSettingsModal() : ''}
+
+                    <!-- Task Detail Modal -->
+                    ${state.selectedTask ? renderTaskDetailModal() : ''}
+
+                    <!-- Theme Toggle (floating button) -->
+                    <button onclick="toggleDarkMode()" class="fixed bottom-4 left-4 p-3 ${state.isDarkMode ? 'bg-yellow-500 hover:bg-yellow-600' : 'bg-gray-800 hover:bg-gray-900'} text-white rounded-full shadow-lg transition-all">
+                        ${state.isDarkMode ? '☀️' : '🌙'}
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderSettingsModal() {
+            return `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div class="${state.isDarkMode ? 'bg-gray-800' : 'bg-white'} rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                        <div class="sticky top-0 bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 flex justify-between items-center">
+                            <h2 class="text-2xl font-bold">الإعدادات</h2>
+                            <button onclick="toggleSettings()" class="p-2 hover:bg-blue-700 rounded-full transition-colors">✕</button>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <button onclick="exportData()" class="w-full py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-all font-semibold">
+                                📥 تصدير البيانات
+                            </button>
+                            <button onclick="importData()" class="w-full py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all font-semibold">
+                                📤 استيراد البيانات
+                            </button>
+                            <button onclick="toggleDarkMode()" class="w-full py-2 ${state.isDarkMode ? 'bg-yellow-600 hover:bg-yellow-700' : 'bg-gray-700 hover:bg-gray-800'} text-white rounded-lg transition-all font-semibold">
+                                ${state.isDarkMode ? '☀️ الوضع الفاتح' : '🌙 الوضع المظلم'}
+                            </button>
+                            <button onclick="resetAllTasks()" class="w-full py-2 bg-red-500 text-white rounded-lg hover:bg-red-600 transition-all font-semibold">
+                                🗑️ حذف جميع البيانات
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderTaskDetailModal() {
+            const task = state.selectedTask;
+            return `
+                <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                    <div class="${state.isDarkMode ? 'bg-gray-800' : 'bg-white'} rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                        <div class="sticky top-0 bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 flex justify-between items-center">
+                            <div>
+                                <h2 class="text-2xl font-bold">المهمة #${String(task.id).padStart(2, '0')}</h2>
+                                <p class="text-blue-100">${task.name}</p>
+                            </div>
+                            <button onclick="closeTaskModal()" class="p-2 hover:bg-blue-700 rounded-full transition-colors">✕</button>
+                        </div>
+                        <div class="p-6 space-y-6">
+                            <!-- Sub-tasks -->
+                            <div>
+                                <h3 class="${state.isDarkMode ? 'text-gray-200' : 'text-gray-800'} text-lg font-bold mb-4">المهام الفرعية</h3>
+                                <div class="space-y-2">
+                                    ${task.subTasks.map((st, idx) => `
+                                        <div class="${state.isDarkMode ? 'bg-gray-700' : 'bg-gray-100'} p-3 rounded-lg">
+                                            <input type="text" value="${st.name}" placeholder="اسم المهمة الفرعية" maxlength="20"
+                                                onchange="updateSubTaskField(${task.id}, '${st.id}', 'name', this.value)"
+                                                class="${state.isDarkMode ? 'bg-gray-600 text-white border-gray-500' : 'bg-white text-gray-800 border-gray-300'} w-full px-3 py-2 border rounded mb-2 focus:outline-none focus:border-blue-500">
+                                            <input type="text" value="${st.notes || ''}" placeholder="ملاحظات" maxlength="30"
+                                                onchange="updateSubTaskField(${task.id}, '${st.id}', 'notes', this.value)"
+                                                class="${state.isDarkMode ? 'bg-gray-600 text-white border-gray-500' : 'bg-white text-gray-800 border-gray-300'} w-full px-3 py-2 border rounded focus:outline-none focus:border-blue-500">
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Dates -->
+                            <div>
+                                <h3 class="${state.isDarkMode ? 'text-gray-200' : 'text-gray-800'} text-lg font-bold mb-4">التواريخ المهمة</h3>
+                                <div class="space-y-2 mb-3">
+                                    ${task.dates.map((date, idx) => `
+                                        <div class="flex items-center justify-between ${state.isDarkMode ? 'bg-gray-700' : 'bg-gray-100'} p-2 rounded">
+                                            <span>${date}</span>
+                                            <button onclick="removeDate(${task.id}, ${idx})" class="text-red-500 hover:text-red-700">✕</button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <div class="flex gap-2">
+                                    <input type="text" id="dateInput" placeholder="DD-MM" maxlength="5"
+                                        class="${state.isDarkMode ? 'bg-gray-700 text-white border-gray-600' : 'bg-white text-gray-800 border-gray-300'} flex-1 px-3 py-2 border rounded focus:outline-none focus:border-blue-500">
+                                    <button onclick="addDateToTaskModal()" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">إضافة</button>
+                                </div>
+                                ${task.dates.length > 0 ? `
+                                    <button onclick="clearDates(${task.id})" class="w-full mt-2 px-3 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+                                        مسح جميع التواريخ
+                                    </button>
+                                ` : ''}
+                            </div>
+
+                            <!-- Status -->
+                            <div>
+                                <h3 class="${state.isDarkMode ? 'text-gray-200' : 'text-gray-800'} text-lg font-bold mb-2">الحالة</h3>
+                                <select onchange="updateTaskStatus(${task.id}, this.value)"
+                                    class="${state.isDarkMode ? 'bg-gray-700 text-white border-gray-600' : 'bg-white text-gray-800 border-gray-300'} w-full px-3 py-2 border rounded focus:outline-none focus:border-blue-500">
+                                    <option value="empty" ${task.status === 'empty' ? 'selected' : ''}>فارغة</option>
+                                    <option value="active" ${task.status === 'active' ? 'selected' : ''}>نشطة</option>
+                                    <option value="completed" ${task.status === 'completed' ? 'selected' : ''}>مكتملة</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="p-6 border-t ${state.isDarkMode ? 'border-gray-700' : 'border-gray-200'} flex gap-2">
+                            <button onclick="closeTaskModal()" class="flex-1 px-4 py-2 ${state.isDarkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-gray-200 hover:bg-gray-300'} rounded font-semibold transition-all">
+                                إغلاق
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============ EVENT HANDLERS ============
+        function handleSetupPasswordClick() {
+            const password = document.getElementById('setupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            handleSetupPassword(password, confirmPassword);
+        }
+
+        function handleUnlockClick() {
+            const password = document.getElementById('unlockPassword').value;
+            handleUnlock(password);
+        }
+
+        function toggleDarkMode() {
+            state.isDarkMode = !state.isDarkMode;
+            localStorage.setItem(DARK_MODE_KEY, state.isDarkMode);
+            render();
+        }
+
+        function toggleEditMode() {
+            state.isEditMode = !state.isEditMode;
+            render();
+        }
+
+        function toggleSettings() {
+            state.isSettingsOpen = !state.isSettingsOpen;
+            render();
+        }
+
+        function selectTask(taskId) {
+            if (!state.isEditMode) {
+                state.selectedTask = state.tasks.find(t => t.id === taskId);
+                render();
+            }
+        }
+
+        function closeTaskModal() {
+            state.selectedTask = null;
+            render();
+        }
+
+        function editTaskName(taskId) {
+            const newName = prompt('أدخل اسم المهمة الجديد:');
+            if (newName !== null) {
+                updateTaskName(taskId, newName);
+            }
+        }
+
+        function cycleStatus(taskId) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (task) {
+                const cycle = ['empty', 'active', 'completed'];
+                const currentIndex = cycle.indexOf(task.status);
+                const nextStatus = cycle[(currentIndex + 1) % cycle.length];
+                updateTaskStatus(taskId, nextStatus);
+            }
+        }
+
+        function updateSubTaskField(taskId, subTaskId, field, value) {
+            updateSubTask(taskId, subTaskId, { [field]: value });
+        }
+
+        function addDateToTaskModal() {
+            const dateInput = document.getElementById('dateInput');
+            const date = dateInput.value;
+            if (/^\d{2}-\d{2}$/.test(date)) {
+                addDateToTask(state.selectedTask.id, date);
+                dateInput.value = '';
+                state.selectedTask = state.tasks.find(t => t.id === state.selectedTask.id);
+                render();
+            } else {
+                alert('الرجاء إدخال التاريخ بالصيغة: DD-MM');
+            }
+        }
+
+        function removeDate(taskId, index) {
+            const task = state.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.dates.splice(index, 1);
+                saveTasks();
+                state.selectedTask = task;
+                render();
+            }
+        }
+
+        function updateSearchQuery(query) {
+            state.searchQuery = query;
+        }
+
+        function performSearch() {
+            const searchQuery = state.searchQuery.trim().toLowerCase();
+            if (!searchQuery) {
+                alert('الرجاء إدخال نص للبحث');
+                return;
+            }
+            
+            const results = [];
+            state.tasks.forEach(task => {
+                task.subTasks.forEach(subTask => {
+                    if (subTask.name.toLowerCase().includes(searchQuery) || 
+                        (subTask.notes && subTask.notes.toLowerCase().includes(searchQuery))) {
+                        results.push({
+                            taskId: task.id,
+                            taskName: task.name,
+                            subTaskName: subTask.name,
+                            subTaskNotes: subTask.notes
+                        });
+                    }
+                });
+            });
+            
+            if (results.length === 0) {
+                alert('لم يتم العثور على نتائج للبحث عن: ' + state.searchQuery);
+            } else {
+                let resultText = 'نتائج البحث: (' + results.length + ' نتيجة)\n\n';
+                results.forEach(r => {
+                    resultText += `${r.taskName}\n  - ${r.subTaskName}\n  - ${r.subTaskNotes || 'بدون ملاحظات'}\n\n`;
+                });
+                alert(resultText);
+            }
+        }
+
+        function clearSearch() {
+            state.searchQuery = '';
+            render();
+        }
+
+        // ============ INITIALIZATION ============
+        window.addEventListener('load', () => {
+            state.tasks = loadTasks();
+            state.isLoading = false;
+            render();
+        });
+    </script>
+</body>
+</html>
